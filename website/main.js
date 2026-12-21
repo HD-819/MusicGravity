@@ -3,99 +3,127 @@
 
   const I18N = {
     zh: {
-      pageTitle: 'MusicGravity — 独立音乐制作人 MIDI / 音频后处理 Skill',
-      'hero.desc': '面向独立音乐制作人的按需 MIDI / 音频后处理 Skill，把编曲录音后的机械收尾压缩为单条指令。',
+      pageTitle: 'MusicGravity — 给独立音乐人的 Antigravity (AGY) MIDI / 音频后处理插件',
+      badge: 'Antigravity (AGY) 插件 · Skill',
+      'hero.desc': '装在 Antigravity 里的 MIDI / 音频后处理插件（不是 DAW 也不是 VST）。录完 MIDI 或导完分轨后，直接在对话里让它帮你清杂音、转格式、做发行质检。',
       'hero.download': '下载 Windows 安装包 (40 KB)',
       'hero.downloadShort': '下载安装包',
       'hero.github': 'GitHub 仓库',
-      'hero.subline': '零依赖（仅 Node.js 18+ 与可选 FFmpeg） · 零后台常驻 · 适用 Cubase / FL Studio / Studio One / Ableton Live / Reaper',
-      'sec.features': '主要功能',
-      'sec.featuresSub': '只做确定性后处理，不接管声卡、不干扰实时 DAW 录制',
-      'feat.1.title': '录音延迟补偿与音符清洗',
-      'feat.1.desc': '按文件 BPM 与 PPQN 毫秒级前移补偿（--shift-ms），不破坏原始演奏手感；一站式完成网格量化、9 种音阶归位、力度区间限制、人性化微偏移、Legato 连音修整、去重与误触鬼音清理。',
-      'feat.2.title': '复音和弦智能拆声部',
-      'feat.2.desc': '将钢琴和弦草稿拆为 Top / Inner / Bass 三条独立音轨，内置 lofi、strings、brass、synth 等 GM 音色预设。',
+      'hero.subline': '适用 Cubase / FL Studio / Studio One / Ableton Live / Reaper',
+      'sec.features': '能做什么',
+      'sec.featuresSub': '只处理导出来的 MIDI 和音频文件，不碰声卡驱动，不干扰 DAW 录音',
+      'diag.raw': '原始录音 MIDI',
+      'diag.clean': '处理后对齐',
+      'feat.1.title': 'MIDI 延迟补偿与音符清洗',
+      'feat.1.desc': '按文件自带的 BPM 和 PPQN 做毫秒级整体前移（--shift-ms），保留原本手感；同时支持网格量化、9 种音阶归位、力度范围限制、人性化微偏移、Legato 连音修整、重叠去重和删误触鬼音。',
+      'feat.2.title': '钢琴和弦拆声部',
+      'feat.2.desc': '把单轨复音和弦拆成 Top / Inner / Bass 三条独立音轨，可选直接带上 lofi、strings、brass、synth 的 GM 乐器号预设。',
       'feat.3.title': '分轨转码、自动切片与基础 DSP',
-      'feat.3.desc': '混杂分轨一键统一 48kHz / 24-bit WAV 防重名覆盖；按 BPM 网格或静音自动切片并加 5ms 防爆音淡入淡出；内置 4 套基础混音/母带链。',
-      'feat.4.title': '发行质检、多平台打包与开放工程封装',
-      'feat.4.desc': '核验 Spotify (-14) / 网易云 (-11) / Club (-9) LUFS、真峰值、相位与分轨对齐；一次导出 44.1k WAV + 320k ID3 MP3 + 30 秒副歌切片；直接封装 .dawproject / .rpp 工程。',
-      'sec.why': '为什么能提速',
-      'sec.whySub': '把编曲和录音后最耗时的机械收尾，压缩成不到一秒的确定性批处理',
-      'why.before': '传统 DAW 手动操作',
-      'why.beforeTime': '15–30 分钟 / 曲',
-      'why.beforeDesc': '放大卷帘窗关吸附肉眼拖延迟、逐条删鬼音、Ctrl 点选拆三轨、20 条混杂分轨逐个转码改名、挂多个表头测响度相位后再分 3 次导出打包。',
-      'why.after': '使用 MusicGravity',
-      'why.afterTime': '数秒完成',
-      'why.afterDesc': '无需手敲参数，在 Antigravity 对话里直接说清需求（或运行单条 CLI），全部可批处理、可复现，零空闲内存占用。',
-      'why.m1.val': '< 1 秒',
-      'why.m1.title': 'MIDI 延迟前移 + 全套清洗',
-      'why.m1.desc': '替代卷帘窗反复缩放与 Logical Editor 弹窗，一条 transform-midi 完成 -20ms 补偿、去鬼音与力度归位。',
-      'why.m2.val': '< 1 秒',
-      'why.m2.title': '和弦自动拆轨 + 直接生成工程',
-      'why.m2.desc': 'split-midi + gen-project 把钢琴草稿直接变成可打开的 3 轨弦乐 .dawproject / .rpp 工程。',
-      'why.m3.val': '数秒',
-      'why.m3.title': '20 条分轨转码 + 发行质检打包',
-      'why.m3.desc': '统一 48k/24-bit、核验分轨长度对齐（±0.05s）、查 LUFS/相位，并一次输出 WAV + ID3 MP3 + 30 秒 Hook。',
-      'sec.tutorial': '使用教程',
-      'sec.tutorialSub': '点击左侧步骤，查看 Windows Setup 安装向导实拍截图与快捷用法',
-      'tut.s1.tab': '运行安装包 · 环境检测',
-      'tut.s1.sub': '核对 Node.js 与 FFmpeg，点「下一步」',
-      'tut.s2.tab': '选择目录 · 立即安装',
-      'tut.s2.sub': '全局或工作区安装，点「立即安装」',
-      'tut.s3.tab': '安装完成 · 确认文件',
-      'tut.s3.sub': '核对 4 个文件清单，点「完成」',
-      'tut.s4.tab': '对话调用或命令行运行',
-      'tut.s4.sub': '自然语言提需求，或直接复制 CLI',
-      'tut.zoomTip': '点击截图可放大查看',
-      'btn.copy': '复制命令',
+      'feat.3.desc': '混杂分轨批量转 48kHz / 24-bit WAV，重名自动加后缀不覆盖；按 BPM 网格或静音切采样，自带 5ms 防爆音微淡入淡出；内置 4 套基础混音/母带链。',
+      'feat.4.title': '发行质检、多平台打包与工程封装',
+      'feat.4.desc': '按 Spotify (-14) / 网易云 (-11) / Club (-9) 标准检查响度、真峰值、相位和分轨对齐；一次导出 44.1k WAV + 320k 带标签 MP3 + 30 秒副歌片段；直接打成 .dawproject 或 .rpp 工程。',
+      'sec.scenarios': '常见用法',
+      'sec.scenariosSub': '平时编曲、混音、发行前最常遇到的四类重复活',
+      'sc.1.tag': '场景 01 · 录完 MIDI',
+      'sc.1.title': '键盘录进去整体偏晚，还带误触鬼音',
+      'sc.1.li1': '按毫秒整体往前挪（比如 -20ms）补硬件/驱动延迟，不破坏原本律动',
+      'sc.1.li2': '删掉极短的低力度误触鬼音（<20 ticks）和重叠音符，可选修整 Legato',
+      'sc.1.li3': '需要时顺手跑一遍 16 分量化、9 种调式音阶归位和力度上下限收束',
+      'sc.2.tag': '场景 02 · 和弦编配',
+      'sc.2.title': '把钢琴和弦草稿拆成三轨直接进 DAW',
+      'sc.2.li1': '把单轨复音和弦拆成 Top（高音/旋律）、Inner（内声部）、Bass（低音）三条轨',
+      'sc.2.li2': '可选附带 lofi / strings / brass / synth 的 GM 音色号',
+      'sc.2.li3': '直接封装成 .dawproject（Cubase 14+ / Studio One 6.5+ / Bitwig 5+）或 .rpp（Reaper）',
+      'sc.3.tag': '场景 03 · 分轨与采样',
+      'sc.3.title': '整理混杂分轨、切打击乐采样、出 Demo',
+      'sc.3.li1': '把 MP3 / 44.1k / 96k 混杂分轨统一转 48kHz / 24-bit WAV，重名自动编号不覆盖',
+      'sc.3.li2': '按 BPM/拍网格切 Loop，或按静音切单发采样，自动加 5ms 防爆音淡入淡出',
+      'sc.3.li3': '自带 vocal-clean、drum-punch、demo-master、lofi-warm 四套基础 DSP 链',
+      'sc.4.tag': '场景 04 · 发行前检查',
+      'sc.4.title': '上传流媒体和短视频平台前最后过一遍',
+      'sc.4.li1': '检查多轨分轨长度有没有对歪（偏差 >0.05s 报警），顺手拦掉有损或静音文件',
+      'sc.4.li2': '按 Spotify (-14) / 网易云 (-11) / Club (-9) LUFS 检查响度、真峰值和立体声相位',
+      'sc.4.li3': '一次导出 44.1k/16-bit WAV、320k 带完整 ID3 标签 MP3 和 30 秒副歌 Hook 片段',
+      'sc.scopeBadge': '边界说明',
+      'sc.scopeDesc': '只碰硬盘里导出来的 MIDI 和音频文件。不拦实时 MIDI 录音，不读写 .cpr / .flp / .song 闭源工程，也不会自动加载第三方 VST3 插件。',
+      'sec.tutorial': 'Windows 安装步骤',
+      'sec.tutorialSub': '下载 40 KB 安装包后按下面 3 步走就行，点击右侧截图可以放大',
+      'tut.s1.tab': '运行安装包 · 检查环境',
+      'tut.s1.sub': '看一眼 Node.js 和 FFmpeg，点「下一步」',
+      'tut.s2.tab': '选安装位置 · 立即安装',
+      'tut.s2.sub': '选全局或单项目目录，点「立即安装」',
+      'tut.s3.tab': '安装完成 · 核对文件',
+      'tut.s3.sub': '看到 4 个文件释放完成，点「完成」',
+      'tut.zoomTip': '点击截图放大',
+      'manual.title': '手动安装与日常用法',
+      'manual.sub': 'macOS / Linux 用户，或者不想用安装包的 Windows 用户，直接复制目录就行',
+      'manual.copyPath': '把仓库里的 MusicGravity 文件夹复制到 ~/.gemini/config/skills/MusicGravity/（全局）或 <项目目录>/.agents/skills/MusicGravity/（仅当前项目），不需要 npm install。',
+      'manual.chatTitle': '在 Antigravity 对话里直接说',
+      'manual.chatExample': '把 take.mid 整体提前 20ms，删掉 20 ticks 以下的误触鬼音，力度限制在 60 到 110 之间。',
+      'manual.cliTitle': '或者直接在终端跑 CLI',
+      'btn.copy': '复制',
       'btn.copied': '已复制',
       langToggle: 'EN'
     },
     en: {
-      pageTitle: 'MusicGravity — On-Demand MIDI & Audio Post-Processing Skill',
-      'hero.desc': 'On-demand MIDI and audio post-processing skill for independent music producers. Turn repetitive DAW cleanup into a single command.',
+      pageTitle: 'MusicGravity — Antigravity (AGY) MIDI & Audio Post-Processing Plugin',
+      badge: 'Antigravity (AGY) Plugin · Skill',
+      'hero.desc': 'An Antigravity (AGY) plugin for offline MIDI and audio post-processing — not a standalone DAW or VST. Export your MIDI or stems, then ask Antigravity to clean them up, convert formats, or run release QC.',
       'hero.download': 'Download Windows Setup (40 KB)',
       'hero.downloadShort': 'Download Setup',
       'hero.github': 'GitHub Repo',
-      'hero.subline': 'Zero dependencies (Node.js 18+ & optional FFmpeg) · Zero background daemons · Works with Cubase / FL Studio / Studio One / Ableton / Reaper',
-      'sec.features': 'Key Features',
-      'sec.featuresSub': 'Deterministic post-processing only — never hooks live recording or audio drivers',
+      'hero.subline': 'Works with Cubase / FL Studio / Studio One / Ableton Live / Reaper',
+      'sec.features': 'What It Does',
+      'sec.featuresSub': 'Works only on exported MIDI and audio files — never touches your audio driver or live recording',
+      'diag.raw': 'Recorded MIDI',
+      'diag.clean': 'Aligned Output',
       'feat.1.title': 'MIDI Latency Shift & Cleanup',
-      'feat.1.desc': 'Shift late recordings earlier in milliseconds (--shift-ms) using embedded BPM & PPQN without losing groove. Grid quantize, 9-scale snap, velocity clamp, humanize, legato, dedup, and ghost-note removal.',
+      'feat.1.desc': "Shift late recordings earlier in milliseconds (--shift-ms) using the file's own BPM and PPQN without flattening your groove. Also handles grid quantize, 9-scale snap, velocity clamp, humanize, legato, overlap dedup, and ghost-note cleanup.",
       'feat.2.title': 'Polyphonic Voice Splitting',
-      'feat.2.desc': 'Split piano chord sketches into Top, Inner, and Bass tracks with optional GM Program Change presets (lofi, strings, brass, synth).',
-      'feat.3.title': 'Batch Stem Prep, Slicing & DSP',
-      'feat.3.desc': 'Convert mixed stems to 48kHz / 24-bit WAV with collision-safe naming, auto-slice loops or one-shots with 5ms anti-click fades, and apply 4 built-in DSP chains.',
-      'feat.4.title': 'Release QC, Multi-Platform Export & Open Projects',
-      'feat.4.desc': 'Verify Spotify (-14), NetEase (-11), or Club (-9) LUFS, True Peak, phase, and stem alignment; export 44.1k WAV + 320k ID3 MP3 + 30s hook; package directly into .dawproject or .rpp.',
-      'sec.why': 'Why It Saves Time',
-      'sec.whySub': 'Compress tedious post-recording DAW chores into deterministic commands that finish in seconds',
-      'why.before': 'Manual in DAW',
-      'why.beforeTime': '15–30 min / track',
-      'why.beforeDesc': 'Zoom piano roll and nudge notes by eye, delete ghost notes one by one, Ctrl-click chords into 3 tracks, convert 20 mixed stems manually, and run 3 separate release exports.',
-      'why.after': 'With MusicGravity',
-      'why.afterTime': 'Seconds',
-      'why.afterDesc': 'Describe what you want in natural language inside Antigravity (or run one CLI line). Batchable, reproducible, and zero idle memory overhead.',
-      'why.m1.val': '< 1 sec',
-      'why.m1.title': 'MIDI Latency Shift & Full Cleanup',
-      'why.m1.desc': 'One transform-midi command handles -20ms shift, ghost-note removal, scale snap, and velocity leveling.',
-      'why.m2.val': '< 1 sec',
-      'why.m2.title': 'Chord Split + Open DAW Project',
-      'why.m2.desc': 'split-midi + gen-project turns a piano sketch into a ready-to-open 3-track .dawproject or .rpp file.',
-      'why.m3.val': 'Seconds',
-      'why.m3.title': '20 Stems Prep + QC & Release Pack',
-      'why.m3.desc': 'Unify to 48k/24-bit, check stem length alignment (±0.05s), inspect LUFS/phase, and export WAV + ID3 MP3 + 30s hook.',
-      'sec.tutorial': 'Step-by-Step Guide',
-      'sec.tutorialSub': 'Click each step to view real Windows Setup screenshots and copy-ready commands',
-      'tut.s1.tab': 'Run Setup · Environment Check',
+      'feat.2.desc': 'Split a single piano chord track into Top, Inner, and Bass tracks, with optional GM Program Change presets (lofi, strings, brass, synth).',
+      'feat.3.title': 'Batch Stem Prep, Slicing & Basic DSP',
+      'feat.3.desc': 'Convert mixed folders to 48kHz / 24-bit WAV with collision-safe names, slice loops by BPM grid or one-shots by silence with 5ms anti-click fades, and run 4 starter DSP chains.',
+      'feat.4.title': 'Release QC, Export & Open DAW Projects',
+      'feat.4.desc': 'Check Spotify (-14), NetEase (-11), or Club (-9) LUFS, True Peak, stereo phase, and stem alignment; export 44.1k WAV + 320k ID3 MP3 + 30s hook clip at once; pack directly into .dawproject or .rpp.',
+      'sec.scenarios': 'Common Use Cases',
+      'sec.scenariosSub': 'Four repetitive post-recording jobs this plugin takes off your hands',
+      'sc.1.tag': 'CASE 01 · AFTER RECORDING',
+      'sc.1.title': 'MIDI take came in late with stray ghost notes',
+      'sc.1.li1': 'Pull the whole take earlier in milliseconds (e.g. -20ms) to fix hardware/driver lag while keeping human timing',
+      'sc.1.li2': 'Drop tiny low-velocity mis-triggers (<20 ticks) and duplicate overlaps, with optional legato repair',
+      'sc.1.li3': 'Optionally run 1/16 quantize, 9-scale snapping, and velocity clamping in the same pass',
+      'sc.2.tag': 'CASE 02 · ARRANGEMENT',
+      'sc.2.title': 'Split a piano chord sketch straight into DAW tracks',
+      'sc.2.li1': 'Separate polyphonic chords into Top, Inner, and Bass tracks',
+      'sc.2.li2': 'Attach optional GM Program Change presets (lofi, strings, brass, synth)',
+      'sc.2.li3': 'Pack straight into .dawproject (Cubase 14+ / Studio One 6.5+ / Bitwig 5+) or .rpp (Reaper)',
+      'sc.3.tag': 'CASE 03 · STEMS & SAMPLES',
+      'sc.3.title': 'Prep mixed stems, chop percussion & bounce quick demos',
+      'sc.3.li1': 'Batch-convert mixed MP3 / 44.1k / 96k stems to 48kHz / 24-bit WAV without overwriting duplicate names',
+      'sc.3.li2': 'Slice loops on a BPM/beat grid or cut one-shots by silence detection with 5ms anti-click fades',
+      'sc.3.li3': 'Apply 4 starter DSP chains: vocal-clean, drum-punch, demo-master, and lofi-warm',
+      'sc.4.tag': 'CASE 04 · BEFORE RELEASE',
+      'sc.4.title': 'Final check and export for streaming & short video',
+      'sc.4.li1': 'Check multitrack stem lengths (warns if off by >0.05s) and flag lossy or silent files',
+      'sc.4.li2': 'Check LUFS against Spotify (-14), NetEase (-11), or Club (-9), plus True Peak and stereo phase',
+      'sc.4.li3': 'Export 44.1k/16-bit WAV, 320k MP3 with ID3v2 tags, and a faded 30s hook clip in one run',
+      'sc.scopeBadge': 'LIMITS',
+      'sc.scopeDesc': 'Only touches exported MIDI and audio files on disk. Never hooks live MIDI recording, never reads/writes closed .cpr / .flp / .song files, and never loads third-party VST3 plugins.',
+      'sec.tutorial': 'Windows Setup Guide',
+      'sec.tutorialSub': '3 quick steps with the 40 KB Windows installer — click any screenshot to zoom in',
+      'tut.s1.tab': 'Run Setup · Check Environment',
       'tut.s1.sub': 'Check Node.js & FFmpeg, click Next',
-      'tut.s2.tab': 'Choose Path · Install',
+      'tut.s2.tab': 'Pick Folder · Install',
       'tut.s2.sub': 'Global or workspace install, click Install',
-      'tut.s3.tab': 'Done · Verify Files',
-      'tut.s3.sub': 'Review installed files, click Finish',
-      'tut.s4.tab': 'Chat or Run CLI',
-      'tut.s4.sub': 'Use natural language or copy CLI commands',
-      'tut.zoomTip': 'Click screenshot to enlarge',
+      'tut.s3.tab': 'Done · Check Files',
+      'tut.s3.sub': 'Confirm the 4 installed files, click Finish',
+      'tut.zoomTip': 'Click screenshot to zoom',
+      'manual.title': 'Manual Install & Usage',
+      'manual.sub': 'On macOS / Linux, or if you prefer not to use the installer, just copy the folder',
+      'manual.copyPath': 'Copy the MusicGravity folder into ~/.gemini/config/skills/MusicGravity/ (global) or <project>/.agents/skills/MusicGravity/ (workspace only). No npm install needed.',
+      'manual.chatTitle': 'Just ask in Antigravity chat',
+      'manual.chatExample': 'Shift take.mid earlier by 20ms, drop ghost notes under 20 ticks, and keep velocity between 60 and 110.',
+      'manual.cliTitle': 'Or run the CLI directly',
       'btn.copy': 'Copy',
       'btn.copied': 'Copied',
       langToggle: '中文'
@@ -107,12 +135,12 @@
       badge: 'STEP 01',
       img: '/images/step1-env.png',
       zh: {
-        title: '双击 MusicGravity-Setup.exe，检查环境后点击「下一步」',
-        desc: '安装向导会自动检测本机 Node.js（全部命令必需）与 FFmpeg（仅音频批处理与发行打包需要）。确认状态后，点击窗口右下角黑色「下一步」按钮。若尚未安装 FFmpeg，可先复制下方命令一键安装：'
+        title: '双击 MusicGravity-Setup.exe，确认环境后点「下一步」',
+        desc: '安装向导会自动检查本机有没有 Node.js 18+（必须）和 FFmpeg（跑音频命令才需要）。确认没问题后点右下角黑色「下一步」。如果还没装 FFmpeg，可以先复制下面这句在终端装好：'
       },
       en: {
-        title: 'Launch MusicGravity-Setup.exe, verify environment, click Next',
-        desc: 'The wizard automatically detects Node.js (required) and FFmpeg (optional, for audio tasks). Click the black Next button at the bottom right. Need FFmpeg on Windows? Run:'
+        title: 'Run MusicGravity-Setup.exe, check tools, click Next',
+        desc: 'The installer checks for Node.js 18+ (required) and FFmpeg (only needed for audio commands). Click Next at the bottom right. Missing FFmpeg on Windows? Install it with:'
       },
       code: 'winget install Gyan.FFmpeg'
     },
@@ -120,12 +148,12 @@
       badge: 'STEP 02',
       img: '/images/step2-path.png',
       zh: {
-        title: '选择全局或工作区目录，点击「立即安装」',
-        desc: '默认勾选「全局安装」（~/.gemini/config/skills/MusicGravity），所有 Antigravity 项目自动生效；若只需单项目使用，选中第二项并点击「浏览...」指定工作区，随后点击右下角黑色「立即安装」。'
+        title: '选全局安装或单个工作区，点「立即安装」',
+        desc: '默认勾选「全局安装」（~/.gemini/config/skills/MusicGravity），装完后所有 Antigravity 对话都能用；如果只想给某一个工程用，切到第二项选目录，再点右下角「立即安装」。'
       },
       en: {
-        title: 'Choose Global or Workspace directory, then click Install',
-        desc: 'Global install (~/.gemini/config/skills/MusicGravity) is selected by default so every project gets MusicGravity. Or pick Custom/Workspace and click Browse, then click Install.'
+        title: 'Pick Global or Workspace install, then click Install',
+        desc: 'Global install (~/.gemini/config/skills/MusicGravity) is checked by default so every Antigravity project sees the plugin. Or switch to a single workspace folder, then click Install.'
       },
       code: '~/.gemini/config/skills/MusicGravity'
     },
@@ -133,27 +161,14 @@
       badge: 'STEP 03',
       img: '/images/step3-done.png',
       zh: {
-        title: '确认释放文件清单，点击「完成」',
-        desc: '安装程序会在 1 秒内释放 SKILL.md、中英文 README 与核心脚本 scripts/musicgravity.mjs。看到绿色对勾后点击右下角「完成」，新开对话即可直接调用。'
+        title: '确认 4 个文件都已释放，点「完成」',
+        desc: '1 秒内会把 SKILL.md、中英文 README 和 scripts/musicgravity.mjs 复制到位。看到绿色对勾点「完成」，在 Antigravity 里新开一个对话就能直接用了。'
       },
       en: {
-        title: 'Verify extracted files and click Finish',
-        desc: 'Setup extracts SKILL.md, both READMEs, and scripts/musicgravity.mjs in under a second. Click Finish and open a new Antigravity chat to start using it.'
+        title: 'Confirm the 4 files are in place, then click Finish',
+        desc: 'Setup copies SKILL.md, both READMEs, and scripts/musicgravity.mjs in under a second. Click Finish and start a new Antigravity chat to use it.'
       },
       code: 'node ~/.gemini/config/skills/MusicGravity/scripts/musicgravity.mjs --help'
-    },
-    {
-      badge: 'STEP 04',
-      img: null,
-      zh: {
-        title: '在对话里自然语言调用，或直接跑 CLI 命令',
-        desc: '装好后在对话中直接说“把 take.mid 整体提前 20ms、清掉误触鬼音并把力度压在 60–110”即可；也可以直接复制下方常用命令手动批处理：'
-      },
-      en: {
-        title: 'Invoke via natural language in chat or run CLI directly',
-        desc: 'Simply ask in chat (e.g., "Shift take.mid earlier by 20ms, drop ghost notes, and clamp velocity to 60–110"), or run the CLI directly:'
-      },
-      code: 'node scripts/musicgravity.mjs transform-midi --in take.mid --out take_fixed.mid --shift-ms -20 --drop-ghost-ticks 20 --min-vel 60 --max-vel 110'
     }
   ];
 
@@ -202,7 +217,6 @@
     const desc = document.getElementById('stageDesc');
     const code = document.getElementById('stageCode');
     const copyBtn = document.getElementById('stageCopyBtn');
-    const shotWrap = document.getElementById('stageShotWrap');
     const img = document.getElementById('stageImg');
 
     if (badge) badge.textContent = item.badge;
@@ -210,15 +224,9 @@
     if (desc) desc.textContent = copy.desc;
     if (code) code.textContent = item.code;
     if (copyBtn) copyBtn.setAttribute('data-copy', item.code);
-
-    if (shotWrap && img) {
-      if (item.img) {
-        shotWrap.classList.remove('is-hidden');
-        img.src = item.img;
-        img.alt = copy.title;
-      } else {
-        shotWrap.classList.add('is-hidden');
-      }
+    if (img && item.img) {
+      img.src = item.img;
+      img.alt = copy.title;
     }
   }
 
@@ -235,7 +243,6 @@
     renderStep(activeStep);
   }
 
-  /* Silky-smooth 60fps flowing wave canvas */
   function initBackground() {
     const canvas = document.getElementById('bgCanvas');
     if (!canvas) return;
@@ -312,6 +319,17 @@
     requestAnimationFrame(drawFrame);
   }
 
+  function bindCopyButton(btn) {
+    if (!btn) return;
+    btn.addEventListener('click', () => {
+      const text = btn.getAttribute('data-copy') || '';
+      navigator.clipboard?.writeText(text).then(() => {
+        btn.textContent = I18N[lang]['btn.copied'];
+        setTimeout(() => { btn.textContent = I18N[lang]['btn.copy']; }, 1500);
+      });
+    });
+  }
+
   function initUI() {
     applyLang();
 
@@ -328,16 +346,8 @@
       });
     }
 
-    const copyBtn = document.getElementById('stageCopyBtn');
-    if (copyBtn) {
-      copyBtn.addEventListener('click', () => {
-        const text = copyBtn.getAttribute('data-copy') || '';
-        navigator.clipboard?.writeText(text).then(() => {
-          copyBtn.textContent = I18N[lang]['btn.copied'];
-          setTimeout(() => { copyBtn.textContent = I18N[lang]['btn.copy']; }, 1500);
-        });
-      });
-    }
+    bindCopyButton(document.getElementById('stageCopyBtn'));
+    bindCopyButton(document.getElementById('manualCopyBtn'));
 
     const stageImg = document.getElementById('stageImg');
     const lightbox = document.getElementById('lightbox');
