@@ -171,7 +171,7 @@ namespace MusicGravitySetup
             };
             var lblSub = new Label
             {
-                Text = "独立音乐制作人 MIDI / 音频后处理 Skill 安装向导",
+                Text = "Antigravity (AGY) 独立音乐制作人音频后处理插件安装向导",
                 Font = new Font("Microsoft YaHei UI", 8.8f),
                 ForeColor = InkMuted,
                 Location = new Point(73, 46),
@@ -282,7 +282,7 @@ namespace MusicGravitySetup
 
             var intro = new Label
             {
-                Text = "本向导将把 MusicGravity Skill（SKILL.md、说明文档与 musicgravity.mjs CLI）安装到您的 Antigravity 技能目录。零依赖、无后台常驻进程、不干扰实时 DAW 录制。",
+                Text = "本向导将把 MusicGravity 插件（SKILL.md、说明文档与 musicgravity.mjs）安装到您的 Antigravity 技能目录。零依赖、无后台常驻进程、不碰声卡驱动。",
                 Location = new Point(0, 4),
                 Size = new Size(592, 48),
                 ForeColor = InkMuted
@@ -316,7 +316,7 @@ namespace MusicGravitySetup
             _lblNodeStatus = new Label
             {
                 Text = hasNode
-                    ? "● Node.js 已就绪：" + _nodeVer + "（全部 MIDI / 音频命令必需）"
+                    ? "● Node.js 已就绪：" + _nodeVer + "（必需）"
                     : "▲ 未检测到 Node.js 18+（安装后请先安装 Node.js）",
                 ForeColor = hasNode ? OkGreen : WarnAmber,
                 Location = new Point(16, 46),
@@ -520,7 +520,7 @@ namespace MusicGravitySetup
 
             var nextHint = new Label
             {
-                Text = "重启或新开 Antigravity 对话后即可直接使用自然语言调用（例如：“把 take.mid 整体提前 20ms 并清理鬼音”）。",
+                Text = "新开 Antigravity 对话即可直接使用（如：“扫一下这个分轨文件夹的伪立体声和长度对齐，再出个发行质检报告”）。",
                 Location = new Point(0, 192),
                 Size = new Size(592, 38),
                 ForeColor = InkMuted,

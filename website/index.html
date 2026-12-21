@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MusicGravity — 给独立音乐人的 Antigravity (AGY) MIDI / 音频后处理插件</title>
-  <meta name="description" content="装在 Antigravity 里的 MIDI / 音频后处理插件，适用 Cubase、FL Studio、Studio One、Ableton Live、Reaper。" />
+  <title>MusicGravity — 给独立音乐人的 Antigravity (AGY) 音频后处理插件</title>
+  <meta name="description" content="装在 Antigravity 里的离线音频后处理插件，分轨清洗、深度质检、参考曲对比、发行打包、自动建工程与无损归档。" />
   <meta name="theme-color" content="#ffffff" />
   <link rel="icon" href="/logo.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="/style.css" />
@@ -32,12 +32,12 @@
               <h1>MusicGravity</h1>
             </div>
 
-            <p class="hero-desc" data-i18n="hero.desc">装在 Antigravity 里的 MIDI / 音频后处理插件（不是 DAW 也不是 VST）。录完 MIDI 或导完分轨后，直接在对话里让它帮你清杂音、转格式、做发行质检。</p>
+            <p class="hero-desc" data-i18n="hero.desc">装在 Antigravity 里的离线音频后处理插件（不是 DAW 也不是 VST）。专门干导出分轨之后、进混音之前、以及发歌交活前最烦的那些批处理脏活。</p>
 
             <div class="hero-actions">
               <a class="btn-primary" id="downloadBtn" href="/downloads/MusicGravity-Setup.exe" download="MusicGravity-Setup.exe">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                <span data-i18n="hero.download">下载 Windows 安装包 (40 KB)</span>
+                <span data-i18n="hero.download">下载 Windows 安装包 (45 KB)</span>
               </a>
               <a class="btn-outline" id="githubBtn" href="https://github.com/HD-819/MusicGravity" target="_blank" rel="noopener noreferrer">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.58.23 2.75.11 3.04.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.07.78 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
@@ -59,67 +59,65 @@
           <span class="section-index">01</span>
           <div>
             <h2 data-i18n="sec.features">能做什么</h2>
-            <p class="section-sub" data-i18n="sec.featuresSub">只处理导出来的 MIDI 和音频文件，不碰声卡驱动，不干扰 DAW 录音</p>
+            <p class="section-sub" data-i18n="sec.featuresSub">只处理硬盘里导出来的音频文件，不碰声卡驱动，不干扰 DAW 实时干活</p>
           </div>
         </div>
 
         <div class="bento-grid">
           <article class="gray-box bento-featured">
-            <!-- Pixel-accurate Beat-Aligned MIDI Diagram (grid lines at 0%, 25%, 50%, 75%) -->
-            <div class="bento-visual midi-diagram" aria-hidden="true">
-              <div class="midi-lane">
-                <div class="midi-lane-head">
-                  <span data-i18n="diag.raw">原始录音 MIDI</span>
-                  <span class="midi-tag-muted">+20ms / ghost</span>
-                </div>
-                <div class="midi-grid">
-                  <span class="midi-note midi-note--late" style="left:6%;width:22%"></span>
-                  <span class="midi-note midi-note--ghost" style="left:33%;width:2.5%"></span>
-                  <span class="midi-note midi-note--late" style="left:56%;width:24%"></span>
-                </div>
+            <!-- Real QC + Reference Comparison Output Preview -->
+            <div class="bento-visual qc-preview" aria-hidden="true">
+              <div class="qc-line qc-line--head">
+                <span>$ release-qc --mode stems</span>
+                <span class="qc-pill">3s scan</span>
               </div>
-              <div class="midi-arrow">↓ transform-midi --shift-ms -20 --drop-ghost-ticks 20</div>
-              <div class="midi-lane">
-                <div class="midi-lane-head">
-                  <span data-i18n="diag.clean">处理后对齐</span>
-                  <span class="midi-tag-dark">aligned</span>
-                </div>
-                <div class="midi-grid">
-                  <span class="midi-note midi-note--clean" style="left:0%;width:22%"></span>
-                  <span class="midi-note midi-note--clean" style="left:50%;width:24%"></span>
-                </div>
+              <div class="qc-row">
+                <span class="qc-k">Dual Mono</span>
+                <span class="qc-v">Kick / Snare / Bass → Mono (-50% size)</span>
+              </div>
+              <div class="qc-row">
+                <span class="qc-k">Silent</span>
+                <span class="qc-v">2 empty stems → _unused/</span>
+              </div>
+              <div class="qc-row">
+                <span class="qc-k">Clip / DC</span>
+                <span class="qc-v">01:23.45 peak -0.0 dBFS · DC ok</span>
+              </div>
+              <div class="qc-row">
+                <span class="qc-k">vs Ref</span>
+                <span class="qc-v">60–150Hz +2.8 dB · Air -1.9 dB</span>
               </div>
             </div>
-            <div class="card-num">MIDI · 01</div>
-            <h3 data-i18n="feat.1.title">MIDI 延迟补偿与音符清洗</h3>
-            <p data-i18n="feat.1.desc">按文件自带的 BPM 和 PPQN 做毫秒级整体前移（--shift-ms），保留原本手感；同时支持网格量化、9 种音阶归位、力度范围限制、人性化微偏移、Legato 连音修整、重叠去重和删误触鬼音。</p>
+            <div class="card-num">QC &amp; PREP · 01</div>
+            <h3 data-i18n="feat.1.title">分轨深度清洗 + 隐形瑕疵质检</h3>
+            <p data-i18n="feat.1.desc">一键把混杂分轨统一转 48kHz / 24-bit WAV，自动识别伪立体声转 Mono、空轨移进 _unused/、按峰值或 RMS 做线性 Gain Staging；质检会报出削波时间戳、DC 直流偏移、首尾截断爆音和分轨长度差。</p>
           </article>
 
           <article class="gray-box bento-card">
             <div class="card-stripe" aria-hidden="true"></div>
-            <div class="card-num">MIDI · 02</div>
-            <h3 data-i18n="feat.2.title">钢琴和弦拆声部</h3>
-            <p data-i18n="feat.2.desc">把单轨复音和弦拆成 Top / Inner / Bass 三条独立音轨，可选直接带上 lofi、strings、brass、synth 的 GM 乐器号预设。</p>
+            <div class="card-num">COMPARE · 02</div>
+            <h3 data-i18n="feat.2.title">参考曲客观 6 频段对比</h3>
+            <p data-i18n="feat.2.desc">把你的母带和参考曲放一起跑 compare-ref，直接给出 LUFS、PLR 动态余量、6 个核心频段能量差值，以及低频单声道集中度与立体声宽度对比。</p>
           </article>
 
           <article class="gray-box bento-card">
             <div class="card-stripe" aria-hidden="true"></div>
-            <div class="card-num">AUDIO · 03</div>
-            <h3 data-i18n="feat.3.title">分轨转码、自动切片与基础 DSP</h3>
-            <p data-i18n="feat.3.desc">混杂分轨批量转 48kHz / 24-bit WAV，重名自动加后缀不覆盖；按 BPM 网格或静音切采样，自带 5ms 防爆音微淡入淡出；内置 4 套基础混音/母带链。</p>
+            <div class="card-num">RELEASE · 03</div>
+            <h3 data-i18n="feat.3.title">多平台发行打包 &amp; 商单交付清单</h3>
+            <p data-i18n="feat.3.desc">默认不破坏已做好的母带动态，一次输出 48k/24b Hi-Res、TPDF Dither 44.1k/16b、带封面/ISRC/歌词的 320k MP3 与自动找高潮的 Auto-Hook；商单交活自动分类并生成 README_交付清单.md。</p>
           </article>
 
           <article class="gray-box bento-card bento-wide">
             <div class="bento-wide-inner">
               <div style="max-width: 520px;">
-                <div class="card-num">RELEASE &amp; PROJECT · 04</div>
-                <h3 data-i18n="feat.4.title">发行质检、多平台打包与工程封装</h3>
-                <p data-i18n="feat.4.desc">按 Spotify (-14) / 网易云 (-11) / Club (-9) 标准检查响度、真峰值、相位和分轨对齐；一次导出 44.1k WAV + 320k 带标签 MP3 + 30 秒副歌片段；直接打成 .dawproject 或 .rpp 工程。</p>
+                <div class="card-num">PROJECT &amp; ARCHIVE · 04</div>
+                <h3 data-i18n="feat.4.title">分轨配色秒建工程、采样切片与无损归档</h3>
+                <p data-i18n="feat.4.desc">扫描分轨关键词自动分色建编组（Drums/Bass/Vocals/Instruments）并直接生成 .dawproject 或 .rpp；支持 BPM/静音切 One-shot、采样库哈希去重，以及完工工程 WAV↔FLAC 无损压缩归档。</p>
               </div>
               <div class="bento-pill-row">
-                <span class="mini-tag">release-qc</span>
-                <span class="mini-tag">export-release</span>
-                <span class="mini-tag">.dawproject / .rpp</span>
+                <span class="mini-tag">gen-project</span>
+                <span class="mini-tag">slice-audio</span>
+                <span class="mini-tag">archive-project</span>
               </div>
             </div>
           </article>
@@ -136,67 +134,67 @@
           <span class="section-index">02</span>
           <div>
             <h2 data-i18n="sec.scenarios">常见用法</h2>
-            <p class="section-sub" data-i18n="sec.scenariosSub">平时编曲、混音、发行前最常遇到的四类重复活</p>
+            <p class="section-sub" data-i18n="sec.scenariosSub">接混音单、独自在家做母带、发歌交活和清硬盘时最常跑的四类活</p>
           </div>
         </div>
 
         <div class="scenario-grid">
           <article class="gray-box scenario-card">
             <div class="scenario-top">
-              <span class="scenario-tag" data-i18n="sc.1.tag">场景 01 · 录完 MIDI</span>
-              <code class="scenario-cmd">transform-midi</code>
+              <span class="scenario-tag" data-i18n="sc.1.tag">场景 01 · 进 DAW 混音前</span>
+              <code class="scenario-cmd">prep-audio + gen-project</code>
             </div>
-            <h3 data-i18n="sc.1.title">键盘录进去整体偏晚，还带误触鬼音</h3>
+            <h3 data-i18n="sc.1.title">收到一堆乱七八糟的分轨，准备开混</h3>
             <ul class="scenario-list">
-              <li data-i18n="sc.1.li1">按毫秒整体往前挪（比如 -20ms）补硬件/驱动延迟，不破坏原本律动</li>
-              <li data-i18n="sc.1.li2">删掉极短的低力度误触鬼音（&lt;20 ticks）和重叠音符，可选修整 Legato</li>
-              <li data-i18n="sc.1.li3">需要时顺手跑一遍 16 分量化、9 种调式音阶归位和力度上下限收束</li>
+              <li data-i18n="sc.1.li1">把 44.1k/96k/MP3 统一转 48kHz / 24-bit WAV，伪立体声（Kick/Bass/人声）自动转单声道</li>
+              <li data-i18n="sc.1.li2">空轨移进 _unused/，所有分轨按峰值（-6 dBFS）或 RMS（-18 dBFS）线性校准电平</li>
+              <li data-i18n="sc.1.li3">按文件名自动分色建 Bus，直接输出 .dawproject 或 .rpp 双击开混</li>
             </ul>
           </article>
 
           <article class="gray-box scenario-card">
             <div class="scenario-top">
-              <span class="scenario-tag" data-i18n="sc.2.tag">场景 02 · 和弦编配</span>
-              <code class="scenario-cmd">split-midi + gen-project</code>
+              <span class="scenario-tag" data-i18n="sc.2.tag">场景 02 · 听觉疲劳对照</span>
+              <code class="scenario-cmd">compare-ref + release-qc</code>
             </div>
-            <h3 data-i18n="sc.2.title">把钢琴和弦草稿拆成三轨直接进 DAW</h3>
+            <h3 data-i18n="sc.2.title">在家混音房间不准，拿参考曲客观体检</h3>
             <ul class="scenario-list">
-              <li data-i18n="sc.2.li1">把单轨复音和弦拆成 Top（高音/旋律）、Inner（内声部）、Bass（低音）三条轨</li>
-              <li data-i18n="sc.2.li2">可选附带 lofi / strings / brass / synth 的 GM 音色号</li>
-              <li data-i18n="sc.2.li3">直接封装成 .dawproject（Cubase 14+ / Studio One 6.5+ / Bitwig 5+）或 .rpp（Reaper）</li>
+              <li data-i18n="sc.2.li1">和参考曲对比 6 个频段（Sub 到 Air）能量差值，直接看到低频多了几 dB、高频暗了几 dB</li>
+              <li data-i18n="sc.2.li2">对比响度（LUFS）、动态余量（PLR）、120Hz 以下单声道集中度与立体声宽度</li>
+              <li data-i18n="sc.2.li3">顺手扫出削波具体时间戳、DC 直流偏移和首尾非过零截断爆音</li>
             </ul>
           </article>
 
           <article class="gray-box scenario-card">
             <div class="scenario-top">
-              <span class="scenario-tag" data-i18n="sc.3.tag">场景 03 · 分轨与采样</span>
-              <code class="scenario-cmd">prep-audio / slice-audio / audio-fx</code>
+              <span class="scenario-tag" data-i18n="sc.3.tag">场景 03 · 发歌与商单交付</span>
+              <code class="scenario-cmd">export-release + deliver-pack</code>
             </div>
-            <h3 data-i18n="sc.3.title">整理混杂分轨、切打击乐采样、出 Demo</h3>
+            <h3 data-i18n="sc.3.title">上传流媒体或给甲方交全套版本</h3>
             <ul class="scenario-list">
-              <li data-i18n="sc.3.li1">把 MP3 / 44.1k / 96k 混杂分轨统一转 48kHz / 24-bit WAV，重名自动编号不覆盖</li>
-              <li data-i18n="sc.3.li2">按 BPM/拍网格切 Loop，或按静音切单发采样，自动加 5ms 防爆音淡入淡出</li>
-              <li data-i18n="sc.3.li3">自带 vocal-clean、drum-punch、demo-master、lofi-warm 四套基础 DSP 链</li>
+              <li data-i18n="sc.3.li1">保留原母带动态，一次出 48k/24b Hi-Res、TPDF 抖动 44.1k/16b WAV 与 320k MP3</li>
+              <li data-i18n="sc.3.li2">内嵌封面图、ISRC、词曲版权和 .lrc 歌词，自动定位整首歌最抓耳的高潮段导出 Hook</li>
+              <li data-i18n="sc.3.li3">把 Full Mix / 伴奏 / TV Track / 人声干声 / 分轨归类打包并生成 README_交付清单.md</li>
             </ul>
           </article>
 
           <article class="gray-box scenario-card">
             <div class="scenario-top">
-              <span class="scenario-tag" data-i18n="sc.4.tag">场景 04 · 发行前检查</span>
-              <code class="scenario-cmd">release-qc + export-release</code>
+              <span class="scenario-tag" data-i18n="sc.4.tag">场景 04 · 采样与硬盘瘦身</span>
+              <code class="scenario-cmd">slice-audio + archive-project</code>
             </div>
-            <h3 data-i18n="sc.4.title">上传流媒体和短视频平台前最后过一遍</h3>
+            <h3 data-i18n="sc.4.title">切录音采样、给采样库去重和归档老工程</h3>
             <ul class="scenario-list">
-              <li data-i18n="sc.4.li1">检查多轨分轨长度有没有对歪（偏差 &gt;0.05s 报警），顺手拦掉有损或静音文件</li>
-              <li data-i18n="sc.4.li2">按 Spotify (-14) / 网易云 (-11) / Club (-9) LUFS 检查响度、真峰值和立体声相位</li>
-              <li data-i18n="sc.4.li3">一次导出 44.1k/16-bit WAV、320k 带完整 ID3 标签 MP3 和 30 秒副歌 Hook 片段</li>
+              <li data-i18n="sc.4.li1">按 BPM 网格或静音把长录音切成 One-shot，自动加 5ms 防爆音微淡入淡出</li>
+              <li data-i18n="sc.4.li2">按音频内容哈希扫描重复采样并移走，顺手清洗文件名空格与乱码</li>
+              <li data-i18n="sc.4.li3">完工工程 WAV 批量无损转 FLAC 归档（省 40%–60% 空间），要重混时一条命令还原 WAV</li>
             </ul>
           </article>
         </div>
 
         <div class="scope-bar">
           <span class="scope-badge" data-i18n="sc.scopeBadge">边界说明</span>
-          <p data-i18n="sc.scopeDesc">只碰硬盘里导出来的 MIDI 和音频文件。不拦实时 MIDI 录音，不读写 .cpr / .flp / .song 闭源工程，也不会自动加载第三方 VST3 插件。</p>
+          <p data-i18n="sc.scopeDesc">只碰硬盘里导出来的音频文件。不接管声卡、不替代 DAW 里的实时混音与 MIDI 编曲，也不读写 .cpr / .flp / .song 闭源工程。</p>
         </div>
       </div>
     </section>
@@ -210,7 +208,7 @@
           <span class="section-index">03</span>
           <div>
             <h2 data-i18n="sec.tutorial">Windows 安装步骤</h2>
-            <p class="section-sub" data-i18n="sec.tutorialSub">下载 40 KB 安装包后按下面 3 步走就行，点击右侧截图可以放大</p>
+            <p class="section-sub" data-i18n="sec.tutorialSub">下载 45 KB 安装包后按下面 3 步走就行，点击右侧截图可以放大</p>
           </div>
         </div>
 
@@ -280,19 +278,19 @@
             <p data-i18n="manual.copyPath">把仓库里的 MusicGravity 文件夹复制到 ~/.gemini/config/skills/MusicGravity/（全局）或 &lt;项目目录&gt;/.agents/skills/MusicGravity/（仅当前项目），不需要 npm install。</p>
             <div class="manual-subblock">
               <h3 data-i18n="manual.chatTitle">在 Antigravity 对话里直接说</h3>
-              <blockquote class="chat-quote" data-i18n="manual.chatExample">把 take.mid 整体提前 20ms，删掉 20 ticks 以下的误触鬼音，力度限制在 60 到 110 之间。</blockquote>
+              <blockquote class="chat-quote" data-i18n="manual.chatExample">把 ./stems 里伪立体声转成单声道、静音空轨移走，统一 48k/24-bit 并按 -6 dBFS 校准峰值，顺便生成一个配色分轨 .dawproject。</blockquote>
             </div>
           </div>
 
           <div class="gray-box manual-card">
             <div class="stage-head" style="margin-bottom: 10px;">
               <span class="card-num" style="margin:0;">CLI</span>
-              <button class="copy-btn" id="manualCopyBtn" type="button" data-copy="node scripts/musicgravity.mjs transform-midi --in take.mid --out take_fixed.mid --shift-ms -20 --drop-ghost-ticks 20 --min-vel 60 --max-vel 110" data-i18n="btn.copy">复制</button>
+              <button class="copy-btn" id="manualCopyBtn" type="button" data-copy="node scripts/musicgravity.mjs prep-audio --in ./stems --out ./clean_stems --fix-dual-mono --move-silent --gain-peak -6" data-i18n="btn.copy">复制</button>
             </div>
             <h3 data-i18n="manual.cliTitle">或者直接在终端跑 CLI</h3>
             <div class="terminal-box" style="margin-top: 10px;">
               <span class="term-prompt">$</span>
-              <code>node scripts/musicgravity.mjs transform-midi --in take.mid --out take_fixed.mid --shift-ms -20 --drop-ghost-ticks 20 --min-vel 60 --max-vel 110</code>
+              <code>node scripts/musicgravity.mjs prep-audio --in ./stems --out ./clean_stems --fix-dual-mono --move-silent --gain-peak -6</code>
             </div>
           </div>
         </div>
